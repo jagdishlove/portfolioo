@@ -66,7 +66,7 @@ const projects = [
     title: "PrepPath",
     description:
       "PrepPath is an AI-powered interview preparation app that turns a job description and your resume into a personalized plan. It gives you a match score, likely technical and behavioral questions with guidance on how to answer them, skill gaps ranked by severity, and a day-by-day preparation road map. You can also download a PDF resume tailored to the role.",
-    image: "/preppath.png",
+    image: "/prepPath.png",
     tags: ["AI", "React", "Node.js", "Express", "MongoDB", "Gemini"],
     liveUrl: "https://frontend-six-iota-62.vercel.app/",
     githubUrl: "https://github.com/jagdishlove/prepPath/tree/main",
