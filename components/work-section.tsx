@@ -63,6 +63,15 @@ const getTagIcon = (tag: string) => tagIconMap[normalizeTag(tag)] || BadgeCheck;
 
 const projects = [
   {
+    title: "PrepPath",
+    description:
+      "PrepPath is an AI-powered interview preparation app that turns a job description and your resume into a personalized plan. It gives you a match score, likely technical and behavioral questions with guidance on how to answer them, skill gaps ranked by severity, and a day-by-day preparation road map. You can also download a PDF resume tailored to the role.",
+    image: "/preppath.png",
+    tags: ["AI", "React", "Node.js", "Express", "MongoDB", "Gemini"],
+    liveUrl: "https://frontend-six-iota-62.vercel.app/",
+    githubUrl: "https://github.com/jagdishlove/prepPath/tree/main",
+  },
+  {
     title: "Fluide",
     description:
       "Fluide is an AI-powered web application that lets you create a complete learning book by simply providing a topic. It automatically generates the subject, chapters, and content for the book, enriched with examples, explanations, and interactive quizzes. Fluide helps you learn efficiently by offering personalized, structured material and the ability to generate practice questions and quizzes for each chapter.",
