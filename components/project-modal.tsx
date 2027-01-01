@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/dialog";
 
 export type ProjectDetails = {
+  video?: string;
   tagline: string;
   overview: string;
   problem: string;
@@ -52,15 +53,29 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       {project && (
         <DialogContent className="flex max-h-[90vh] flex-col gap-0 overflow-hidden rounded-2xl p-0 sm:max-w-3xl [&>button]:rounded-full [&>button]:bg-background [&>button]:p-2 [&>button]:opacity-100">
           <div className="overflow-y-auto">
-            <div className="relative aspect-video bg-secondary">
-              <Image
-                src={project.image}
-                alt={project.title}
-                fill
-                sizes="(min-width: 768px) 768px, 100vw"
-                className="object-cover"
+            {project.details.video ? (
+              // Starts muted because browsers block autoplay with sound
+              <video
+                src={project.details.video}
+                poster={project.image}
+                controls
+                autoPlay
+                muted
+                playsInline
+                aria-label={`${project.title} demo video`}
+                className="aspect-video w-full bg-black"
               />
-            </div>
+            ) : (
+              <div className="relative aspect-video bg-secondary">
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  sizes="(min-width: 768px) 768px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
 
             <div className="space-y-8 p-6 sm:p-8">
               <div className="space-y-3">

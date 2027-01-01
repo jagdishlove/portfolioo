@@ -108,6 +108,7 @@ const projects: Project[] = [
     liveUrl: "https://client-ten-swart-17.vercel.app",
     githubUrl: "https://github.com/jagdishlove/YatraAI",
     details: {
+      video: "/brag.mp4",
       tagline: "AI Travel Planner. Plan less. Travel more.",
       overview:
         "A full-stack web app that turns a destination, dates, budget and interests into a day-by-day trip plan with costs, photos and a map.",
