@@ -12,16 +12,21 @@ import {
   Lightbulb,
 } from "lucide-react";
 import {
+  SiDocker,
   SiExpo,
   SiExpress,
   SiFirebase,
   SiFramer,
+  SiGooglegemini,
   SiJavascript,
   SiMongodb,
   SiNextdotjs,
   SiNodedotjs,
   SiPostgresql,
+  SiPrisma,
+  SiRazorpay,
   SiReact,
+  SiRedis,
   SiOpenaigym,
   SiSupabase,
   SiTailwindcss,
@@ -29,6 +34,7 @@ import {
   SiVuedotjs,
 } from "react-icons/si";
 import type { IconType } from "react-icons";
+import { ProjectModal, type ProjectDetails } from "@/components/project-modal";
 
 const normalizeTag = (tag: string) =>
   tag.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -39,7 +45,14 @@ const tagIconMap: Record<string, IconType> = {
   reactnative: SiReact,
   vuejs: SiVuedotjs,
   nodejs: SiNodedotjs,
+  express: SiExpress,
   expressjs: SiExpress,
+  gemini: SiGooglegemini,
+  langgraph: Brain,
+  prisma: SiPrisma,
+  redis: SiRedis,
+  razorpay: SiRazorpay,
+  docker: SiDocker,
   typescript: SiTypescript,
   javascript: SiJavascript,
   tailwindcss: SiTailwindcss,
@@ -61,7 +74,108 @@ const tagIconMap: Record<string, IconType> = {
 
 const getTagIcon = (tag: string) => tagIconMap[normalizeTag(tag)] || BadgeCheck;
 
-const projects = [
+type Project = {
+  title: string;
+  description: string;
+  image: string;
+  tags: string[];
+  liveUrl: string | null;
+  githubUrl: string | null;
+  // Projects with details open a modal when their card is clicked
+  details?: ProjectDetails;
+};
+
+const projects: Project[] = [
+  {
+    title: "Yatra.AI",
+    description:
+      "AI travel planner built with React, Express and LangGraph. A five-stage AI pipeline researches the destination, writes the itinerary, estimates the budget, and adds photos and map locations. Includes Google sign-in, a coin-based payment system with Razorpay, and an admin dashboard.",
+    image: "/yatra.png",
+    tags: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "LangGraph",
+      "Gemini",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+      "Firebase",
+      "Razorpay",
+      "Docker",
+    ],
+    liveUrl: "https://client-ten-swart-17.vercel.app",
+    githubUrl: "https://github.com/jagdishlove/YatraAI",
+    details: {
+      tagline: "AI Travel Planner. Plan less. Travel more.",
+      overview:
+        "A full-stack web app that turns a destination, dates, budget and interests into a day-by-day trip plan with costs, photos and a map.",
+      problem:
+        "Planning a trip means jumping between search results, maps, blogs and a budget spreadsheet. Yatra.AI brings these into one plan generated from a single form.",
+      features: [
+        "Generates day-by-day itineraries with a budget breakdown",
+        "Shows places on an interactive map",
+        "Saves trips, and shares them on WhatsApp",
+        "Suggests travel packages that match the route, length, group size and budget",
+        "Sells Trip Coins through Razorpay and keeps a transaction history",
+        "Gives admins a dashboard for users, trips, payments and packages",
+      ],
+      pipeline: [
+        "Form",
+        "Research",
+        "Itinerary",
+        "Budget",
+        "Images",
+        "Map",
+        "Saved trip",
+      ],
+      stack: [
+        {
+          layer: "Frontend",
+          technology:
+            "React 19, TypeScript, Vite, Tailwind CSS, Redux Toolkit, Leaflet",
+        },
+        { layer: "Backend", technology: "Express 5, TypeScript, Zod" },
+        {
+          layer: "AI",
+          technology: "LangGraph, Google Gemini, Tavily search, Geoapify",
+        },
+        { layer: "Data", technology: "PostgreSQL (Prisma), Redis caching" },
+        {
+          layer: "Services",
+          technology: "Firebase Auth, Razorpay, Cloudinary",
+        },
+        {
+          layer: "Hosting",
+          technology: "Vercel (frontend), Render with Docker (backend)",
+        },
+      ],
+      highlights: [
+        {
+          title: "Safe payments",
+          text: "The server verifies the Razorpay signature, amount and capture status, and credits coins only once even if verification is repeated.",
+        },
+        {
+          title: "Fair billing",
+          text: "Coins are deducted in the same database transaction that saves the trip, so a failed generation costs nothing.",
+        },
+        {
+          title: "Caching",
+          text: "Redis caches destination research and saved trips to avoid repeat work.",
+        },
+        {
+          title: "Security",
+          text: "HTTP-only session cookies, origin checks against CSRF, rate limiting, security headers and input validation.",
+        },
+        {
+          title: "Graceful failure",
+          text: "Clear screens for an unreachable server, missing configuration or a crash, in place of a blank page.",
+        },
+      ],
+      role: "Designed and built the project end to end: interface, API, database, AI pipeline, payments and deployment.",
+    },
+  },
   {
     title: "PrepPath",
     description:
@@ -155,6 +269,7 @@ const projects = [
 
 export function WorkSection() {
   const [isVisible, setIsVisible] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -256,9 +371,22 @@ export function WorkSection() {
                   {/* Spacer to push footer down if content is short */}
                   <div className="flex-1" />
 
+                  {/* Stretched over the card so a click anywhere opens the modal */}
+                  {project.details && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      aria-haspopup="dialog"
+                      className="self-start mb-4 text-sm font-semibold text-foreground underline underline-offset-4 cursor-pointer after:absolute after:inset-0"
+                    >
+                      View details
+                      <span className="sr-only"> about {project.title}</span>
+                    </button>
+                  )}
+
                   {/* Card Footer: Links */}
                   {project.liveUrl && (
-                    <div className="flex items-center gap-4 mt-2">
+                    <div className="relative z-10 self-start flex items-center gap-4 mt-2">
                       <a
                         href={project.liveUrl}
                         className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:opacity-80 transition-opacity"
@@ -267,7 +395,7 @@ export function WorkSection() {
                         Live Demo
                       </a>
                       <a
-                        href={project.githubUrl}
+                        href={project.githubUrl ?? undefined}
                         className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
                       >
                         <Github size={16} />
@@ -295,6 +423,15 @@ export function WorkSection() {
           </a>
         </div>
       </div>
+
+      <ProjectModal
+        project={
+          selectedProject?.details
+            ? { ...selectedProject, details: selectedProject.details }
+            : null
+        }
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 }
