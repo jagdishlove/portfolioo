@@ -90,7 +90,7 @@ const projects: Project[] = [
     title: "Yatra.AI",
     description:
       "AI travel planner built with React, Express and LangGraph. A five-stage AI pipeline researches the destination, writes the itinerary, estimates the budget, and adds photos and map locations. Includes Google sign-in, a coin-based payment system with Razorpay, and an admin dashboard.",
-    image: "/yatra.png",
+    image: "/projects/yatra-ai/cover.png",
     tags: [
       "React",
       "TypeScript",
@@ -108,7 +108,7 @@ const projects: Project[] = [
     liveUrl: "https://client-ten-swart-17.vercel.app",
     githubUrl: "https://github.com/jagdishlove/YatraAI",
     details: {
-      video: "/brag.mp4",
+      video: "/projects/yatra-ai/demo.mp4",
       tagline: "AI Travel Planner. Plan less. Travel more.",
       overview:
         "A full-stack web app that turns a destination, dates, budget and interests into a day-by-day trip plan with costs, photos and a map.",
@@ -181,16 +181,130 @@ const projects: Project[] = [
     title: "PrepPath",
     description:
       "PrepPath is an AI-powered interview preparation app that turns a job description and your resume into a personalized plan. It gives you a match score, likely technical and behavioral questions with guidance on how to answer them, skill gaps ranked by severity, and a day-by-day preparation road map. You can also download a PDF resume tailored to the role.",
-    image: "/prepPath.png",
+    image: "/projects/prep-path/cover.png",
     tags: ["AI", "React", "Node.js", "Express", "MongoDB", "Gemini"],
     liveUrl: "https://frontend-six-iota-62.vercel.app/",
     githubUrl: "https://github.com/jagdishlove/prepPath/tree/main",
+    details: {
+      video: "/projects/prep-path/demo.mp4",
+      tagline: "AI Interview Preparation. Stop guessing what to study.",
+      overview:
+        "A full-stack web app that turns a job description and your resume into a personal interview plan with a match score, likely questions, skill gaps and a day-by-day road map.",
+      problem:
+        "Preparing for an interview often means guessing what to study. PrepPath compares your profile with the job and shows you where to focus.",
+      features: [
+        "Scores how well your profile matches the role",
+        "Writes technical and behavioral questions, each with the interviewer's intention and how to answer",
+        "Lists skill gaps by severity",
+        "Builds a day-by-day preparation road map",
+        "Creates a resume PDF tailored to the job",
+        "Limits AI usage with coins: a sign-up balance and a daily bonus",
+      ],
+      pipeline: [
+        "Job description + resume",
+        "Read PDF",
+        "Gemini analysis",
+        "Saved plan",
+        "Tailored resume PDF",
+      ],
+      stack: [
+        {
+          layer: "Frontend",
+          technology: "React 19, Vite, React Router, Sass, Motion, Axios",
+        },
+        {
+          layer: "Backend",
+          technology: "Node.js, Express 5, Multer, Zod",
+        },
+        {
+          layer: "AI",
+          technology: "Google Gemini with a structured response schema",
+        },
+        {
+          layer: "Data",
+          technology: "MongoDB (Mongoose)",
+        },
+        {
+          layer: "Login",
+          technology: "JWT in an HTTP-only cookie, bcrypt password hashing",
+        },
+        {
+          layer: "PDF",
+          technology: "pdf-parse (reading), Puppeteer (creating)",
+        },
+        {
+          layer: "Hosting",
+          technology: "Vercel (frontend), Render (backend)",
+        },
+      ],
+      challenges: [
+        {
+          challenge:
+            "Parallel requests could spend more coins than a user has, or collect the daily bonus twice",
+          fix: "Check and update the balance in a single atomic database operation",
+        },
+        {
+          challenge: "A failed AI or PDF request would still cost coins",
+          fix: "Charge only after the input is valid, and refund if generation fails",
+        },
+        {
+          challenge: "Chrome for PDF creation needed different setup on Render",
+          fix: "Keep Chrome inside the project there and launch it with container-safe options",
+        },
+        {
+          challenge:
+            "Failed PDF requests could leave Chrome running and using memory",
+          fix: "Always close the browser, even when an error occurs",
+        },
+        {
+          challenge:
+            "Resume HTML is AI-generated from user input, so it cannot be trusted",
+          fix: "Turn JavaScript off while rendering the PDF",
+        },
+        {
+          challenge: "Scanned PDFs contain no readable text",
+          fix: "Detect the empty result and ask for a different file before charging",
+        },
+        {
+          challenge:
+            "The server accepted requests before the database was ready",
+          fix: "Start listening only after the database connects, and exit if it cannot",
+        },
+        {
+          challenge: "Frontend and backend are hosted on different domains",
+          fix: "Route /api through Vercel to the Render backend",
+        },
+        {
+          challenge: "Password guessing and repeat sign-ups for free coins",
+          fix: "Rate limit login attempts and new accounts",
+        },
+      ],
+      highlights: [
+        {
+          title: "Fair billing",
+          text: "Coins are refunded when generation fails.",
+        },
+        {
+          title: "Safe concurrency",
+          text: "Balance checks and deductions happen in one step.",
+        },
+        {
+          title: "Security",
+          text: "HTTP-only cookies, token blacklist on logout, rate limiting, input validation and per-user access to plans.",
+        },
+        {
+          title: "Clear errors",
+          text: "Readable messages for invalid files, low balance and an unreachable server.",
+        },
+      ],
+      role: "Designed and built the project end to end: interface, API, database, AI features and deployment.",
+    },
   },
   {
     title: "Fluide",
     description:
       "Fluide is an AI-powered web application that lets you create a complete learning book by simply providing a topic. It automatically generates the subject, chapters, and content for the book, enriched with examples, explanations, and interactive quizzes. Fluide helps you learn efficiently by offering personalized, structured material and the ability to generate practice questions and quizzes for each chapter.",
-    image: "/fluide.png", // Use a coming soon or relevant image
+    image: "/projects/fluide/cover.png", // Use a coming soon or relevant image
     tags: ["AI", "Next.js", "TypeScript", "Education", "Quiz", "LLM"],
     liveUrl: "https://f1uide.me/",
     githubUrl: "https://github.com/jagdishlove/fluide/tree/main",
@@ -199,7 +313,7 @@ const projects: Project[] = [
     title: "Apple Reminder",
     description:
       "Built while learning React Native, this project recreates the Apple Reminders experience as a mobile-first app and is deployed on the web to showcase the same task-management flow.",
-    image: "appleReminder.png", // Add image path here later
+    image: "/projects/apple-reminder/cover.png", // Add image path here later
     tags: ["react native", "expo", "javascript", "postgres", "Neon"],
     liveUrl: "https://apple-reminder.vercel.app/",
     githubUrl: "https://github.com/jagdishlove/apple_reminder",
@@ -208,7 +322,7 @@ const projects: Project[] = [
     title: "Batman Arkham shop E-commerce",
     description:
       "A stunning e-commerce website for the Batman: Arkham series, featuring a sleek design and user-friendly interface.",
-    image: "batman.png",
+    image: "/projects/batman-shop/cover.png",
     tags: [
       "React",
       "nodejs",
@@ -225,7 +339,7 @@ const projects: Project[] = [
     title: "FeedLoop",
     description:
       "Shaped an intuitive user experience by developing a lightweight, framework-agnostic feedback widget that can be integrated into any website via a single-line script tag.",
-    image: "thoughtstyle.png",
+    image: "/projects/feedloop/cover.png",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
     liveUrl: "https://thoughtsyde-qxn4.vercel.app/",
     githubUrl: "https://github.com/jagdishlove/covid19-tracker",
@@ -234,7 +348,7 @@ const projects: Project[] = [
     title: "Covid-19 Tracker",
     description:
       "A real-time web application that displays up-to-date global and country-specific Covid-19 statistics, including confirmed cases, recoveries, and deaths. The project fetches data from a public API and presents it in a clean, responsive interface with interactive charts and tables.",
-    image: "covid-19-tracker.png",
+    image: "/projects/covid-19-tracker/cover.png",
     tags: ["React", "Node.js", "MongoDB"],
     liveUrl: "https://coive-19-tracker.web.app/",
     githubUrl: "https://github.com/jagdishlove/covid19-tracker",
@@ -243,7 +357,7 @@ const projects: Project[] = [
     title: "Short-y",
     description:
       "Short-y is a lightweight and efficient web application that allows users to shorten long URLs into compact, easy-to-share links. Designed for simplicity and speed, Short-y helps make links more manageable while tracking usage data.",
-    image: "short-y.png",
+    image: "/projects/short-y/cover.png",
     tags: ["react", "Firebase", "Tailwind CSS"],
     liveUrl: "https://short-y-j4u3.vercel.app/",
     githubUrl: "https://github.com/jagdishlove/shortY",
@@ -252,7 +366,7 @@ const projects: Project[] = [
     title: "Portfolio Website",
     description:
       "A responsive portfolio website showcasing projects and skills with a modern design.",
-    image: "portfolio_project.png",
+    image: "/projects/portfolio/cover.png",
     tags: ["React", "TypeScript", "Tailwind CSS"],
     liveUrl: null,
     githubUrl: null,
@@ -261,7 +375,7 @@ const projects: Project[] = [
     title: "GPT3 Animation Website",
     description:
       "A stunning website showcasing the capabilities of GPT-3 through interactive animations and examples.",
-    image: "gpt3.png",
+    image: "/projects/gpt3/cover.png",
     tags: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "OpenAI"],
     liveUrl: "https://gpt3-jm.vercel.app/",
     githubUrl: "https://github.com/jagdishlove/gpt3-jm",

@@ -15,6 +15,7 @@ export type ProjectDetails = {
   features: string[];
   pipeline: string[];
   stack: { layer: string; technology: string }[];
+  challenges?: { challenge: string; fix: string }[];
   highlights: { title: string; text: string }[];
   role: string;
 };
@@ -156,6 +157,21 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   ))}
                 </dl>
               </Section>
+
+              {project.details.challenges && (
+                <Section title="Challenges and fixes">
+                  <ul className="divide-y divide-border rounded-xl border border-border text-sm">
+                    {project.details.challenges.map(({ challenge, fix }) => (
+                      <li key={challenge} className="space-y-1 px-4 py-3">
+                        <p className="font-medium text-foreground">
+                          {challenge}
+                        </p>
+                        <p className="text-muted-foreground">{fix}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </Section>
+              )}
 
               <Section title="Engineering highlights">
                 <ul className="space-y-2 text-muted-foreground">
