@@ -280,7 +280,9 @@ export function WorkSection() {
           setIsVisible(true);
         }
       },
-      { threshold: 0.1 },
+      // The section is many screens tall on mobile, so a ratio such as 0.1 may
+      // never be reached. Show it as soon as any part is on screen.
+      { threshold: 0 },
     );
 
     if (sectionRef.current) {
