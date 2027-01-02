@@ -36,6 +36,7 @@ const experienceData: Experience[] = [
   {
     company: "Birbal AI",
     monogram: "B",
+    logo: "/companies/birbal-ai.svg",
     tools: ["React Query", "TypeScript", "Redux", "Axios", "GOV.UK Design System"],
     position: "Senior Frontend Developer",
     dates: "May 2022 — Dec 2024",
@@ -146,9 +147,12 @@ function TimelineItem({
       <div
         data-node
         className={`absolute left-0 top-6 z-10 flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-2 transition-all duration-500 motion-reduce:transition-none md:left-1/2 md:h-14 md:w-14 md:-translate-x-1/2 ${
-          reached
-            ? "scale-110 border-primary bg-primary text-primary-foreground shadow-lg shadow-primary/40"
-            : "border-border bg-background text-muted-foreground"
+          !reached
+            ? "border-border bg-background text-muted-foreground"
+            : // A logo keeps its own colours, so its badge stays on the page background
+              `scale-110 border-primary shadow-lg shadow-primary/40 ${
+                exp.logo ? "bg-background" : "bg-primary text-primary-foreground"
+              }`
         }`}
       >
         <CompanyBadge exp={exp} />
