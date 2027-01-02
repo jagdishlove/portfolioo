@@ -29,7 +29,7 @@ const experienceData: Experience[] = [
     dates: "Mar 2025 — Present",
     location: "Remote, UK",
     achievements: [
-      "Built the Stripe payment integration for the learning platform, from design through to deployment, using React and Material UI.",
+      "Led the Stripe payment integration for the learning platform and owned it from architecture to deployment, using React and Material UI.",
       "Built an AI content generator and a chatbot from scratch using React and external APIs.",
       "Added login and authentication with Keycloak and made the app faster.",
     ],
