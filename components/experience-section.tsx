@@ -150,8 +150,6 @@ export function ExperienceSection() {
         >
           <a
             href="#contact"
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 text-sm font-medium border border-border text-foreground rounded-full hover:bg-secondary transition-all hover:scale-105"
           >
             Get in Touch
