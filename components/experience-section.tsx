@@ -23,6 +23,7 @@ const experienceData: Experience[] = [
   {
     company: "Kewordal",
     monogram: "K",
+    logo: "/companies/kewordal.png",
     tools: ["React", "Material UI", "Stripe", "Keycloak", "AI"],
     position: "Senior Frontend Developer",
     dates: "Mar 2025 — Present",
