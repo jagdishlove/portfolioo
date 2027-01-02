@@ -29,9 +29,9 @@ const experienceData: Experience[] = [
     dates: "Mar 2025 — Present",
     location: "Remote, UK",
     achievements: [
-      "Led the development of a Stripe-based payment integration for the EdTech platform, taking full ownership from architectural design to deployment using React.js and Material UI.",
-      "Engineered a custom AI-driven content generation engine and a bespoke chatbot from scratch, leveraging React.js and advanced API integrations to enhance user engagement.",
-      "Implemented robust authentication workflows using Keycloak and optimised application performance, resulting in a seamless and secure experience across all platform features.",
+      "Built the Stripe payment integration for the learning platform, from design through to deployment, using React and Material UI.",
+      "Built an AI content generator and a chatbot from scratch using React and external APIs.",
+      "Added login and authentication with Keycloak and made the app faster.",
     ],
   },
   {
@@ -43,9 +43,9 @@ const experienceData: Experience[] = [
     dates: "May 2022 — Dec 2024",
     location: "Remote, India",
     achievements: [
-      "Developed modern frontend journeys using React Query and TypeScript, increasing application stability by 40% while resolving complex data handling issues through proactive code reviews.",
-      "Implemented state and API functionalities via Axios, Redux, and Thunk to ensure efficient data flow, reducing errors by 30% during regular sprint planning.",
-      "Delivered five high-impact frontend features using Figma wireframes and the GOV.UK Design System, improving WCAG accessibility for over 1.5 million users.",
+      "Built frontend features with React Query and TypeScript, and fixed data-handling bugs found in code reviews.",
+      "Managed application state and API calls with Redux, Thunk and Axios.",
+      "Delivered five features from Figma designs using the GOV.UK Design System, improving accessibility.",
     ],
   },
   {
@@ -57,9 +57,9 @@ const experienceData: Experience[] = [
     dates: "Sep 2021 — May 2022",
     location: "Remote, India",
     achievements: [
-      "Built three interactive React.js dashboards integrated with GraphQL and Hasura, decreasing page load times by 30% and boosting user retention through consistent code reviews.",
-      "Documented internal design systems and integrated UI/UX principles using Tailwind CSS, reducing engineer onboarding duration by 15% through active sprint planning.",
-      "Contributed to cross-client frontend development, increasing project efficiency by 10% while maintaining strict WCAG accessibility standards across all UI components.",
+      "Built three React dashboards connected to GraphQL and Hasura, and reduced page load times.",
+      "Documented the internal design system, built with Tailwind CSS, to help new engineers get started.",
+      "Worked on frontend projects for several clients, following WCAG accessibility guidelines.",
     ],
   },
   {
@@ -71,28 +71,15 @@ const experienceData: Experience[] = [
     dates: "Aug 2020 — Aug 2021",
     location: "Bangalore, India",
     achievements: [
-      "Delivered ten pixel-perfect UI components using React.js and Figma wireframes, ensuring WCAG accessibility compliance across all major browsers.",
-      "Supported development of five accessible features for key brands, applying Agile sprint planning methodologies while collaborating closely with the senior engineering team.",
-      "Resolved over 15 daily UI issues using HTML/CSS and Bootstrap, improving user satisfaction scores through consistent application of UI/UX principles.",
+      "Built ten UI components in React from Figma designs, tested for accessibility across major browsers.",
+      "Helped build five accessible features for client brands, working closely with senior engineers.",
+      "Fixed layout and usability bugs using HTML, CSS and Bootstrap.",
     ],
   },
 ];
 
 // How far down the screen the progress line reaches, as a share of its height
 const READING_LINE = 0.6;
-
-// Makes figures such as 40% or 1.5 million stand out
-function highlightFigures(text: string) {
-  return text.split(/(\d+(?:\.\d+)?(?:%| million))/g).map((part, i) =>
-    i % 2 ? (
-      <strong key={i} className="font-semibold text-primary">
-        {part}
-      </strong>
-    ) : (
-      part
-    ),
-  );
-}
 
 function CompanyBadge({ exp }: { exp: Experience }) {
   if (exp.logo) {
@@ -199,7 +186,7 @@ function TimelineItem({
                 aria-hidden
                 className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
               />
-              <span>{highlightFigures(achievement)}</span>
+              <span>{achievement}</span>
             </li>
           ))}
         </ul>
@@ -297,8 +284,7 @@ export function ExperienceSection() {
             Where I've Worked
           </h2>
           <p className="text-lg text-muted-foreground">
-            A track record of delivering performant, accessible, and data-heavy B2B
-            applications across multiple domains and industries.
+            The teams I've worked with and what I built there.
           </p>
         </div>
 
