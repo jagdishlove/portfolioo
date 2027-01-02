@@ -7,7 +7,6 @@ import {
   BookOpen,
   Brain,
   ExternalLink,
-  Github,
   GraduationCap,
   Lightbulb,
 } from "lucide-react";
@@ -80,7 +79,6 @@ type Project = {
   image: string;
   tags: string[];
   liveUrl: string | null;
-  githubUrl: string | null;
   // Projects with details open a modal when their card is clicked
   details?: ProjectDetails;
 };
@@ -106,7 +104,6 @@ const projects: Project[] = [
       "Docker",
     ],
     liveUrl: "https://client-ten-swart-17.vercel.app",
-    githubUrl: "https://github.com/jagdishlove/YatraAI",
     details: {
       video: "/projects/yatra-ai/demo.mp4",
       tagline: "AI Travel Planner. Plan less. Travel more.",
@@ -184,7 +181,6 @@ const projects: Project[] = [
     image: "/projects/prep-path/cover.png",
     tags: ["AI", "React", "Node.js", "Express", "MongoDB", "Gemini"],
     liveUrl: "https://frontend-six-iota-62.vercel.app/",
-    githubUrl: "https://github.com/jagdishlove/prepPath/tree/main",
     details: {
       video: "/projects/prep-path/demo.mp4",
       tagline: "AI Interview Preparation. Stop guessing what to study.",
@@ -307,7 +303,6 @@ const projects: Project[] = [
     image: "/projects/fluide/cover.png", // Use a coming soon or relevant image
     tags: ["AI", "Next.js", "TypeScript", "Education", "Quiz", "LLM"],
     liveUrl: "https://f1uide.me/",
-    githubUrl: "https://github.com/jagdishlove/fluide/tree/main",
   },
   {
     title: "Apple Reminder",
@@ -316,7 +311,6 @@ const projects: Project[] = [
     image: "/projects/apple-reminder/cover.png", // Add image path here later
     tags: ["react native", "expo", "javascript", "postgres", "Neon"],
     liveUrl: "https://apple-reminder.vercel.app/",
-    githubUrl: "https://github.com/jagdishlove/apple_reminder",
   },
   {
     title: "Batman Arkham shop E-commerce",
@@ -333,7 +327,6 @@ const projects: Project[] = [
       "MongoDB",
     ],
     liveUrl: "https://batman-arkham-shop-client.vercel.app/",
-    githubUrl: "https://github.com/jagdishlove/Batman_Arkham_shop",
   },
   {
     title: "FeedLoop",
@@ -342,7 +335,6 @@ const projects: Project[] = [
     image: "/projects/feedloop/cover.png",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
     liveUrl: "https://thoughtsyde-qxn4.vercel.app/",
-    githubUrl: "https://github.com/jagdishlove/covid19-tracker",
   },
   {
     title: "Covid-19 Tracker",
@@ -351,7 +343,6 @@ const projects: Project[] = [
     image: "/projects/covid-19-tracker/cover.png",
     tags: ["React", "Node.js", "MongoDB"],
     liveUrl: "https://coive-19-tracker.web.app/",
-    githubUrl: "https://github.com/jagdishlove/covid19-tracker",
   },
   {
     title: "Short-y",
@@ -360,7 +351,6 @@ const projects: Project[] = [
     image: "/projects/short-y/cover.png",
     tags: ["react", "Firebase", "Tailwind CSS"],
     liveUrl: "https://short-y-j4u3.vercel.app/",
-    githubUrl: "https://github.com/jagdishlove/shortY",
   },
   {
     title: "Portfolio Website",
@@ -369,7 +359,6 @@ const projects: Project[] = [
     image: "/projects/portfolio/cover.png",
     tags: ["React", "TypeScript", "Tailwind CSS"],
     liveUrl: null,
-    githubUrl: null,
   },
   {
     title: "GPT3 Animation Website",
@@ -378,7 +367,6 @@ const projects: Project[] = [
     image: "/projects/gpt3/cover.png",
     tags: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "OpenAI"],
     liveUrl: "https://gpt3-jm.vercel.app/",
-    githubUrl: "https://github.com/jagdishlove/gpt3-jm",
   },
 ];
 
@@ -511,33 +499,12 @@ export function WorkSection() {
                         <ExternalLink size={16} />
                         Live Demo
                       </a>
-                      <a
-                        href={project.githubUrl ?? undefined}
-                        className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-                      >
-                        <Github size={16} />
-                        Source Code
-                      </a>
                     </div>
                   )}
                 </div>
               </div>
             );
           })}
-        </div>
-
-        <div
-          className={`text-center mt-12 ${isVisible ? "animate-fade-up delay-600" : "opacity-0"}`}
-        >
-          <a
-            href="https://github.com/jagdishlove"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 text-sm font-medium border border-border text-foreground rounded-full hover:bg-secondary transition-all hover:scale-105"
-          >
-            View All Projects on GitHub
-            <ExternalLink size={16} />
-          </a>
         </div>
       </div>
 

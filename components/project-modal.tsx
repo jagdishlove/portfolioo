@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -25,7 +25,6 @@ type ProjectModalProps = {
     title: string;
     image: string;
     liveUrl: string | null;
-    githubUrl: string | null;
     details: ProjectDetails;
   } | null;
   onClose: () => void;
@@ -100,17 +99,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     >
                       <ExternalLink size={16} />
                       Live Demo
-                    </a>
-                  )}
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
-                    >
-                      <Github size={16} />
-                      Source Code
                     </a>
                   )}
                 </div>
