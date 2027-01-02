@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Github, Linkedin, Mail, MapPin, Send, Twitter } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
+
+// Digits only, with the country code, as wa.me links require
+const WHATSAPP_NUMBER = "447393069417";
 
 export function ContactSection() {
   const [isVisible, setIsVisible] = useState(false);
   const [formState, setFormState] = useState({
     name: "",
-    email: "",
     message: "",
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -30,14 +32,15 @@ export function ContactSection() {
     return () => observer.disconnect();
   }, []);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // Opens WhatsApp with the message filled in; the visitor presses send there
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setIsSubmitting(false);
-    setFormState({ name: "", email: "", message: "" });
-    alert("Thanks for your message! I'll get back to you soon.");
+    const text = `Hi Jagdish, I'm ${formState.name.trim()}.\n\n${formState.message.trim()}`;
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
   };
 
   return (
@@ -82,7 +85,7 @@ export function ContactSection() {
                       href="mailto:jagdish.funn@gmail.com"
                       className="text-foreground hover:text-primary transition-colors"
                     >
-                      jagdish@mehra.dev
+                      jagdish.funn@gmail.com
                     </a>
                   </div>
                 </div>
@@ -166,26 +169,6 @@ export function ContactSection() {
 
               <div>
                 <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-foreground mb-2"
-                >
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  value={formState.email}
-                  onChange={(e) =>
-                    setFormState({ ...formState, email: e.target.value })
-                  }
-                  required
-                  className="w-full px-4 py-4 bg-card border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
-                  placeholder="your@email.com"
-                />
-              </div>
-
-              <div>
-                <label
                   htmlFor="message"
                   className="block text-sm font-medium text-foreground mb-2"
                 >
@@ -206,20 +189,10 @@ export function ContactSection() {
 
               <button
                 type="submit"
-                disabled={isSubmitting}
-                className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-medium bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-medium bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
-                {isSubmitting ? (
-                  <>
-                    <div className="w-5 h-5 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <Send size={18} />
-                    Send Message
-                  </>
-                )}
+                <SiWhatsapp size={18} />
+                Send on WhatsApp
               </button>
             </form>
           </div>
