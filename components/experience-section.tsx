@@ -50,6 +50,7 @@ const experienceData: Experience[] = [
   {
     company: "Brandwox",
     monogram: "Bx",
+    logo: "/companies/brandwox-mark.jpg",
     tools: ["React", "GraphQL", "Hasura", "Tailwind CSS"],
     position: "Mid Frontend Developer",
     dates: "Sep 2021 — May 2022",
@@ -100,7 +101,7 @@ function CompanyBadge({ exp }: { exp: Experience }) {
         alt=""
         width={48}
         height={48}
-        className="h-full w-full rounded-full object-contain p-1.5"
+        className="h-full w-full rounded-full bg-white object-contain p-2"
       />
     );
   }
